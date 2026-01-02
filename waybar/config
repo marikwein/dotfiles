@@ -1,0 +1,148 @@
+{
+  "layer": "top",
+  "position": "top",
+  "reload_style_on_change": true,
+
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["custom/spotify", "hyprland/language", "network", "bluetooth", "pulseaudio", "backlight", "battery", "custom/notification", "custom/powermenu"],
+
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "disable-scroll": true,
+    "all-outputs": false
+  },
+  
+  "hyprland/window": {
+    "format": "{class}",
+    "max-length": 60,
+    "seperate-outputs": true,
+    "rewrite": {
+      "^$": ""
+    }
+  },
+
+  "custom/spotify": {
+    "exec": "~/.config/waybar/scripts/mediaplayer.sh",
+    "interval": 2,
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-click-middle": "playerctl previous",
+    "tooltip": true
+  },
+
+  "hyprland/language": {
+    "format": "{} ",
+    "format-en": "en",
+    "format-ru": "ru",
+    "on-click": "hyprctl switchxkblayout at-translated-set-2-keyboard next"
+  },
+  
+  "clock": {
+    "format": "{:%b %d   %H:%M}",
+    "interval": 1,
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "on-click": "gnome-calendar",
+    "calendar": {
+      "format": {
+        "today": "<span color='#fAfBfC'><b>{}</b></span>"
+      }
+    }
+  },
+
+  "custom/notification": {
+    "tooltip": true,
+    "format": "<span size='12pt'>{icon}</span> ",
+    "format-icons": {
+      "notification": "󱅫",
+      "none": "󰂜",
+      "dnd-notification": "󰂠",
+      "dnd-none": "󰪓",
+      "inhibited-notification": "󰂛",
+      "inhibited-none": "󰪑",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰪑"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": "󰸈",
+    "format-icons": {
+      "headphone": "󰋋",
+      "hands-free": "󰋋",
+      "headset": "󰋋",
+      "phone": "",
+      "portable": "",
+      "car": "",
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "tooltip-format": "{desc} ({format_source})"
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{icon}",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+
+  "battery": {
+  "format": "{icon}",
+  "format-icons": {
+    "default": ["󰁺", "󰁽", "󰂂"],  
+    "charging": "󰂄",
+    "full": "󰁹"
+  },
+  "states": {
+    "critical": 15,
+    "warning": 30
+  },
+  "tooltip-format": "{capacity}% ({timeTo})",
+  "interval": 10
+},
+
+  "network": {
+    "format-wifi": "",
+    "format-disconnected": "󰤭",
+    "format-ethernet": "",
+    "tooltip-format-disconnected": "Offline",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+    "tooltip-format-ethernet": "{ifname}",
+    "on-click": "bash ~/.config/rofi/scripts/rofi-wifi-menu.sh",
+    "on-click-right": "alacritty -e nmtui"
+  },
+
+  "bluetooth": {
+    "format": "{icon}",
+    "format-on": "󰂯",
+    "format-off": "󰂯",
+    "format-disabled": "󰂲",
+    "format-connected-battery": "󰂯",
+    "format-alt": "󰂯",
+    "tooltip-format": "󰂯",
+    "tooltip-format-connected": "󰂯",
+    "tooltip-format-enumerate-connected": "󰂯",
+    "tooltip-format-enumerate-connected-battery": "󰂯",
+    "on-click": "bash ~/.config/rofi/scripts/rofi-bluetooth.sh",
+    "on-click-right": "blueman-manager"
+  },
+
+  "custom/powermenu": {
+    "format": "⏻ ",
+    "tooltip": false,
+    "on-click": "bash ~/.config/rofi/powermenu/type-2/powermenu.sh",
+    "on-click-right": "systemctl poweroff",
+    "class": "powermenu"
+  }
+}

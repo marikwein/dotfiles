@@ -1,0 +1,7 @@
+[general]
+import = [
+    "~/.config/alacritty/themes/xterm.toml"
+]
+
+[window]
+opacity = 0.8
